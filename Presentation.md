@@ -1,4 +1,4 @@
-Note: ShareSystem is not a DeFi project and is a 
+Note: ShareSystem is not a DeFi project and acts more like a centrally manage application using Solana as the database.
 
 # Motivation
 
