@@ -41,10 +41,26 @@ The usage of the system is as follows:
 
 ## Extra features: "Bounty" contracts and Off-Chain data
 
-I actually spent most of the hackathon reasearching how to run key validation algorithms inside of the BPF virtual machine. Initially, I tried porting the [ring](https://github.com/briansmith/ring) library but struggled due to some C code dependencies. I eventually looked into the dalek-cryptography libraries (which are already used in the solana project) and soon found that the algorithms would too great of a change on the Solana side to implement: see https://gist.github.com/jgensler8/ded6fef052a028c4db4c112e80a4833c for more details. With this knowledge, I then understood why the `Secp256k1` Program is "built in" (kind of like a standard library" at the program layer).
+I actually spent most of the hackathon researching how to run key validation algorithms inside of the BPF virtual machine. Initially, I tried porting the [ring](https://github.com/briansmith/ring) library but struggled due to some C code dependencies. I eventually looked into the dalek-cryptography libraries (which are already used in the solana project) and soon found that the algorithms would too great of a change on the Solana side to implement: see https://gist.github.com/jgensler8/ded6fef052a028c4db4c112e80a4833c for more details. With this knowledge, I then understood why the `Secp256k1` Program is "built in" (kind of like a standard library" at the program layer).
+
+Ideally, Resource Owner's can create "bounty" contracts to acquire data from off chain. The bounty contract has the following:
+* HTTP request
+* Public Certificate
+* valid time start and valid time end
+* bounty worth (either in $SOL or some other minted token)
+* maybe a nonce
+
+While the HTTP request can contain pretty much anything, the HTTP response should contain the following:
+* the request
+* the time on the server side
+* maybe the nonce from above
+
+As long as the contract can verify that the response and signature provided are from owner of the Private Key, any contract can asynchronously acquire data from off-chain.
+
+The particular contract I would like to implement is one that calls out to the Helium network. The Helium network's blockchain has a "Challenge" transaction that was originally used to prove that a hotspot is providing wireless coverage. It would be nice to use this transaction to issue asynchronous requests to gate if a ShareSystem instruction should proceed or not. For example, registering a Resource in the Search Engine might require you to pass a Challenge transaction asserting that some associated device is where you wish to register. This device could later be used for Challenge requests against Recipients when attempting to submit challenges or claim resources.
 
 # Deployment
 
-Unfortunately, I can't deploy to devnet due to insufficient funding (even though airdrops seem to work!)
+Unfortunately, I can't deploy to `devnet` due to insufficient funding even though airdrops seem to work...
 
-The production website will be deployed to https://sharesystem.app/ . An intermediate deployment using some mock data is available at https://sharesystem-18be0.web.app/app
+The production website is deployed to https://sharesystem.app/ and is currently using Mock data to simulate some of the look and feel.
