@@ -1,5 +1,7 @@
 Note: ShareSystem is not a DeFi project and acts more like a centrally manage application using Solana as the database.
 
+https://sharesystem.app/learn
+
 # Motivation
 
 While some systems exist in the United States for sharing food and shelter, these systems are usually in place for those in dire circumstances and aren't used by others in their day-to-day lives. ShareSystem aims to track and distribute these resources using participation and recording off-chain data to the best of its abilities ("best-effort").
