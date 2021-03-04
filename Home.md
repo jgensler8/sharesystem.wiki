@@ -1,1 +1,1 @@
-Welcome to the sharesystem wiki!
+Check out the presentation: https://github.com/jgensler8/sharesystem/wiki/Presentation
